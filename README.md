@@ -27,3 +27,8 @@ Tool: Gemini (Dec 18, 2026)
 Main prompts: Seed, refinement, and critique prompts for README layout and Markdown syntax checks.
 
 Manual edits: Replaced placeholders with the sales cleaning workflow, verified fenced code blocks, and checked GitHub preview rendering.
+
+
+## Example Usage
+```r
+source("clean_sales_data.R")
