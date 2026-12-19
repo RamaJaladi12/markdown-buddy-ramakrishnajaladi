@@ -1,1 +1,46 @@
+AI Assistance Declaration: I used Gemini (Dec 18, 2026) for Markdown structure, formatting suggestions, and draft wording. Prompts used: Seed, refinement, and critique prompts for README sections, R Markdown formatting, and Markdown syntax validation. I verified outputs by previewing the rendered Markdown on GitHub and checking section structure against tidyverse repositories. All final edits are done by myself. I am responsible for the accuracy and originality of this work.
 
+---
+title: "Documentation: Sales Data Cleaning Script"
+author: "Rama Krishna Jaladi"
+date: "2026-12-18"
+output: html_document
+---
+
+# Purpose
+Documents the R script that loads `sales_data_dirty.csv`, checks data quality, removes duplicate orders and invalid numeric values, and prints before/after summaries.
+
+## Inputs
+- **Dataset:** `sales_data_dirty.csv` (`OrderID`, `Product`, `Quantity`, `Price`, `Customer`)
+- **Packages:** `dplyr`, `stringr`
+
+## Outputs
+- Cleaned data frame with standardized `Customer` casing, unique `OrderID` rows, and validated `Quantity` and `Price` values.
+- Summary checks via `nrow()`, `summary()`, and `colSums(is.na())`.
+
+## Example Code
+```{r clean-example, eval=FALSE}
+library(dplyr)
+library(stringr)
+
+raw_sales <- read.csv("sales_data_dirty.csv", na.strings = c("", "NA"))
+
+clean_sales <- raw_sales %>%
+  distinct() %>%
+  filter(!is.na(OrderID)) %>%
+  distinct(OrderID, .keep_all = TRUE) %>%
+  mutate(
+    Product = if_else(is.na(str_squish(Product)), "Unknown", str_squish(Product)),
+    Customer = str_to_title(str_squish(Customer)),
+    Quantity = suppressWarnings(as.numeric(Quantity)),
+    Price = suppressWarnings(as.numeric(Price))
+  ) %>%
+  filter(
+    !is.na(Quantity),
+    !is.na(Price),
+    Quantity > 0,
+    Quantity <= 100,
+    Price > 0,
+    Price < 300
+  )
+```
