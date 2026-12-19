@@ -9,12 +9,6 @@ An R workflow using `dplyr` and `stringr` to explore and clean `sales_data_dirty
 ```r
 install.packages(c("dplyr", "stringr"))
 
-
-
-## Example Usage
-
-R
-
 source("clean_sales_data.R")
 
 Project Structure
