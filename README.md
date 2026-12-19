@@ -11,4 +11,3 @@ install.packages(c("dplyr", "stringr"))
 ## Example Usage
 ```r
 source("clean_sales_data.R")
-
