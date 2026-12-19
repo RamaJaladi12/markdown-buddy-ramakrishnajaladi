@@ -8,27 +8,3 @@ An R workflow using `dplyr` and `stringr` to explore and clean `sales_data_dirty
 ## Installation
 ```r
 install.packages(c("dplyr", "stringr"))
-
-source("clean_sales_data.R")
-
-Project Structure
-README.md — Project overview, setup, and AI disclosure
-
-script_docs.Rmd — R Markdown documentation for the cleaning script
-
-Reflection.md — Personal reflection on AI-assisted documentation
-
-License
-Educational coursework for BDA400.
-
-AI Assistance Disclosure
-Tool: Gemini (Dec 18, 2026)
-
-Main prompts: Seed, refinement, and critique prompts for README layout and Markdown syntax checks.
-
-Manual edits: Replaced placeholders with the sales cleaning workflow, verified fenced code blocks, and checked GitHub preview rendering.
-
-
-## Example Usage
-```r
-source("clean_sales_data.R")
