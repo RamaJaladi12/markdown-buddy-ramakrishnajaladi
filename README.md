@@ -8,3 +8,5 @@ An R workflow using `dplyr` and `stringr` to explore and clean `sales_data_dirty
 ## Installation
 ```r
 install.packages(c("dplyr", "stringr"))
+
+source("clean_sales_data.R")
